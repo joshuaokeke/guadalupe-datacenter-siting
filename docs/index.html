@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guadalupe Data Centre Siting</title>
+<meta name="description" content="A reproducible GeoAI and multi-criteria pipeline that ranks every eligible census block in the Guadalupe River Basin, Texas, for water-constrained data centre siting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --ink: #17212b;
+  --muted: #55626f;
+  --line: #dcdfe2;
+  --accent: #1f5f8b;
+  --accent-ink: #ffffff;
+  --water: #2a7fb8;
+  --green: #2e7d46;
+  --code-bg: #eef1f4;
+  --shadow: 0 1px 2px rgba(23,33,43,.06), 0 8px 24px rgba(23,33,43,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161b; --surface: #182029; --ink: #e8edf2; --muted: #9aa8b5;
+    --line: #2b3742; --accent: #6fb0e0; --accent-ink: #0d1318; --water: #6fb0e0;
+    --green: #6cc28a; --code-bg: #0d1318; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161b; --surface: #182029; --ink: #e8edf2; --muted: #9aa8b5;
+  --line: #2b3742; --accent: #6fb0e0; --accent-ink: #0d1318; --water: #6fb0e0;
+  --green: #6cc28a; --code-bg: #0d1318; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 17px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+img { max-width: 100%; display: block; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 720px) { .wrap { padding: 0 32px; } }
+
+/* header */
+header.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 16px; }
+.brand { font-weight: 600; letter-spacing: -.01em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.brand span { color: var(--water); }
+nav.links { display: none; gap: 22px; font-size: 15px; }
+nav.links a { color: var(--muted); text-decoration: none; }
+nav.links a:hover { color: var(--ink); }
+@media (min-width: 860px) { nav.links { display: flex; } }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px;
+  font-weight: 500; font-size: 15px; text-decoration: none; border: 1px solid var(--line); color: var(--ink);
+  background: var(--surface); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn:hover { filter: brightness(1.05); }
+
+/* hero */
+.hero { padding: 64px 0 40px; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; letter-spacing: -.015em; line-height: 1.15; }
+h1 { font-size: clamp(34px, 5.4vw, 56px); margin: 0 0 20px; max-width: 18ch; }
+.lead { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 62ch; margin: 0 0 28px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-fig { margin: 44px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 12px; box-shadow: var(--shadow); }
+.hero-fig img { border-radius: 8px; }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line);
+  border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 8px 0 0; }
+.stat:last-child { grid-column: span 2; }
+@media (min-width: 860px) { .stats { grid-template-columns: repeat(5, 1fr); } .stat:last-child { grid-column: auto; } }
+.stat { background: var(--surface); padding: 22px 20px; }
+.stat b { display: block; font-family: "Source Serif 4", Georgia, serif; font-size: 30px; font-weight: 600;
+  letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 14px; color: var(--muted); }
+
+/* sections */
+section { padding: 64px 0 8px; }
+h2 { font-size: clamp(28px, 3.4vw, 38px); margin: 0 0 14px; }
+.section-lead { color: var(--muted); max-width: 66ch; margin: 0 0 32px; }
+.grid { display: grid; gap: 16px; }
+@media (min-width: 720px) { .grid.two { grid-template-columns: 1fr 1fr; } .grid.three { grid-template-columns: repeat(3, 1fr); } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+.card h3 { font-size: 21px; margin: 0 0 8px; }
+.card p { margin: 0; color: var(--muted); font-size: 16px; }
+.tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .05em; padding: 3px 8px;
+  border-radius: 99px; background: color-mix(in srgb, var(--water) 14%, transparent); color: var(--water); margin-bottom: 10px; }
+.tag.dry { background: color-mix(in srgb, var(--muted) 16%, transparent); color: var(--muted); }
+
+/* pipeline */
+.pipeline { display: grid; gap: 28px; align-items: start; }
+@media (min-width: 900px) { .pipeline { grid-template-columns: 1fr 1.05fr; } }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.steps li { position: relative; padding: 0 0 18px 52px; }
+.steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: 0;
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 600;
+  font-size: 14px; background: var(--surface); border: 1px solid var(--line); }
+.steps li:last-child::before { background: var(--green); color: #fff; border-color: var(--green); }
+.steps strong { display: block; }
+.steps span { color: var(--muted); font-size: 15px; }
+.steps code { font-size: 13px; }
+
+/* findings */
+.finding { display: grid; gap: 22px; align-items: center; padding: 28px 0; border-top: 1px solid var(--line); }
+@media (min-width: 900px) { .finding { grid-template-columns: .85fr 1.15fr; gap: 40px; } }
+.finding h3 { font-size: 25px; margin: 0 0 10px; }
+.finding p { margin: 0 0 10px; color: var(--muted); }
+.finding .num { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.finding figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+.finding figure img { border-radius: 6px; }
+
+/* code */
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px;
+  overflow-x: auto; font: 400 14px/1.6 "JetBrains Mono", ui-monospace, Consolas, monospace; margin: 0 0 16px; }
+code { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; }
+.cite { position: relative; }
+.copy { position: absolute; top: 10px; right: 10px; font-size: 13px; padding: 6px 10px; }
+
+table.src { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.src th, table.src td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.src th { font-weight: 600; color: var(--muted); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+
+footer { margin-top: 72px; padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
+.theme-toggle { background: none; border: 1px solid var(--line); border-radius: 8px; color: var(--muted);
+  padding: 8px 10px; cursor: pointer; font: inherit; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Guadalupe <span>Siting</span></a>
+    <nav class="links">
+      <a href="#problem">Problem</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#findings">Findings</a>
+      <a href="#run">Run it</a>
+      <a href="#cite">Cite</a>
+    </nav>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="theme-toggle" id="theme" aria-label="Toggle colour theme">Theme</button>
+      <a class="btn" data-repo="" href="../">View code</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero">
+    <p class="eyebrow">GeoAI · Multi-criteria decision analysis · Spatial econometrics</p>
+    <h1>Where can a data centre go when water is the constraint?</h1>
+    <p class="lead">A reproducible pipeline that screens and ranks all 16,041 census blocks of the
+      Guadalupe River Basin, Texas, for data centre development, treating water as four separate
+      questions and making every weighting choice explicit and testable.</p>
+    <div class="actions">
+      <a class="btn primary" data-repo="tree/main/notebooks" href="../notebooks/">Browse the notebooks</a>
+      <a class="btn" href="https://doi.org/10.7910/DVN/WA1VMD">Get the data (DOI)</a>
+    </div>
+    <figure class="hero-fig">
+      <a href="figures/final_suitability_map.png"><img src="figures/final_suitability_map.png"
+        alt="Map of basin-wide suitability classes across the Guadalupe River Basin with 25 candidate sites marked" loading="eager"></a>
+      <figcaption>Basin-wide suitability on the TOPSIS closeness coefficient, with physiographic strata and the 25 candidate sites.</figcaption>
+    </figure>
+  </div>
+
+  <div class="stats" role="list">
+    <div class="stat" role="listitem"><b>16,041</b><span>census blocks screened</span></div>
+    <div class="stat" role="listitem"><b>80.8%</b><span>eligible after area-weighted constraints</span></div>
+    <div class="stat" role="listitem"><b>r = −0.35</b><span>rarity against favourability</span></div>
+    <div class="stat" role="listitem"><b>ρ = 0.867</b><span>spatial dependence of infrastructure access</span></div>
+    <div class="stat" role="listitem"><b>0</b><span>blocks in the top decile under 90% of 1,000 weightings</span></div>
+  </div>
+
+  <section id="problem">
+    <h2>The problem</h2>
+    <p class="section-lead">Hyperscale data centres can withdraw as much water as a small town. The
+      Guadalupe River Basin drains 15,372 km² from the Edwards Plateau to the Gulf of Mexico and
+      overlies the Edwards Aquifer, a karst system whose withdrawal and construction are regulated
+      by two agencies under two different statutes. In June 2026 San Marcos, which sits in the basin,
+      became the first Texas city to make data centres ineligible within its limits. Siting here
+      means asking several distinct questions about water, not one.</p>
+    <div class="grid three">
+      <div class="card"><span class="tag">D1</span><h3>Water availability</h3><p>Can water physically be obtained? Distance to surface water and reclaimed return flow, stored supply.</p></div>
+      <div class="card"><span class="tag">D2</span><h3>Sustainable yield</h3><p>Can it be obtained without depleting the resource? A groundwater stress index from completion depth and use-weighted abstraction.</p></div>
+      <div class="card"><span class="tag">D3</span><h3>Cooling demand</h3><p>How much cooling will the climate require? Projected air temperature and land surface temperature.</p></div>
+      <div class="card"><span class="tag">D4</span><h3>Regulatory constraint</h3><p>Is abstraction, construction or operation restricted? Edwards zones, EAA fuel-storage rules, water rights.</p></div>
+      <div class="card"><span class="tag dry">D5</span><h3>Infrastructure</h3><p>Can power and heavy vehicles reach the site? Transmission lines, highways, serviced land.</p></div>
+      <div class="card"><span class="tag dry">D6</span><h3>Terrain</h3><p>Can it be built economically? Slope, stream power and flow accumulation.</p></div>
+    </div>
+  </section>
+
+  <section id="pipeline">
+    <h2>The pipeline</h2>
+    <p class="section-lead">Eight Jupyter notebooks run in order. All paths are relative to the
+      repository root, and every intermediate table and figure is regenerated from the inputs.</p>
+    <div class="pipeline">
+      <figure class="hero-fig" style="margin:0"><img src="figures/pipeline.png" alt="Flowchart of the six analytical stages from hydrogeological setting to suitability ranking" loading="lazy"></figure>
+      <ol class="steps">
+        <li><strong>Distance rasters</strong><span>Transmission lines, highways, rivers and outfalls on the 10 m DEM grid.</span></li>
+        <li><strong>Zonal statistics</strong><span>31 rasters and 8 vector layers aggregated to census blocks.</span></li>
+        <li><strong>Hydrogeology</strong><span>Aquifers, TCEQ and EAA zones, karst-invertebrate zones, groundwater stress index.</span></li>
+        <li><strong>Screening</strong><span>Area-weighted exclusion with a 125-combination threshold sweep.</span></li>
+        <li><strong>Criteria and weights</strong><span>Directions and dimensions, Isolation Forest screening, weights learned against a directional composite.</span></li>
+        <li><strong>Physiographic strata</strong><span>Contiguity-constrained clustering validated on withheld variables.</span></li>
+        <li><strong>Spatial Durbin Model</strong><span>Does infrastructure access covary with water position?</span></li>
+        <li><strong>TOPSIS ranking</strong><span>Basin-wide ranking, weighting and normalisation comparisons, priority scenarios, candidate sites.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="findings">
+    <h2>What the analysis shows</h2>
+    <p class="section-lead">Each finding below comes from the published run and is reproduced by the notebooks.</p>
+
+    <div class="finding">
+      <div>
+        <h3>Rarity is not suitability</h3>
+        <p>An Isolation Forest is often used to score suitability where no labelled outcomes exist.
+          Here multivariate atypicality correlates <span class="num">negatively</span> with the
+          directional composite (<span class="num">r = −0.35</span>), and only
+          <span class="num">20.4%</span> of the most atypical blocks are favourable. The anomaly
+          score is used for screening only.</p>
+      </div>
+      <figure><a href="figures/screening_maps.png"><img src="figures/screening_maps.png" alt="Maps of atypicality, the directional composite and six dimension scores" loading="lazy"></a></figure>
+    </div>
+
+    <div class="finding">
+      <div>
+        <h3>Water and infrastructure only partly coincide</h3>
+        <p>With strong spatial dependence (<span class="num">ρ = 0.867</span>), infrastructure access
+          rises with surface-water availability but falls where groundwater stress and cooling
+          demand are lower. A design built around surface water or reclaimed return flow faces no
+          trade-off; one that relies on groundwater or evaporative cooling does.</p>
+      </div>
+      <figure><a href="figures/sdm_effects.png"><img src="figures/sdm_effects.png" alt="Direct, indirect and total effects from the Spatial Durbin Model" loading="lazy"></a></figure>
+    </div>
+
+    <div class="finding">
+      <div>
+        <h3>Weights and normalisation decide what operates</h3>
+        <p>Weights learned against the dimension-balanced composite (held-out
+          <span class="num">R² = 0.970</span>) reproduce the equal-by-dimension ranking
+          (<span class="num">Spearman 0.984</span>); entropy weights give an almost unrelated one
+          (<span class="num">0.06</span>). Under vector normalisation cooling demand, weighted
+          <span class="num">0.170</span>, would hold only <span class="num">0.001</span> of the ideal
+          gap, so min-max normalisation is used.</p>
+      </div>
+      <figure><a href="figures/weight_sensitivity.png"><img src="figures/weight_sensitivity.png" alt="Rank correlation and criterion weights under four weighting schemes" loading="lazy"></a></figure>
+    </div>
+
+    <div class="finding">
+      <div>
+        <h3>Priorities decide the shortlist</h3>
+        <p>Across six named scenarios and <span class="num">1,000</span> random dimension
+          weightings, no block stays in the top decile in 90% of draws. The map is a ranking under
+          stated priorities, published with each block's top-decile frequency.</p>
+      </div>
+      <figure><a href="figures/scenario_sensitivity.png"><img src="figures/scenario_sensitivity.png" alt="Scenario correlations and top-decile frequency across random weightings" loading="lazy"></a></figure>
+    </div>
+
+    <div class="finding">
+      <div>
+        <h3>Where the candidates are</h3>
+        <p>The leading candidates lie in the upland counties of Kendall, Blanco, Gillespie and
+          Bandera and, in the lowland, chiefly in Caldwell County. Eligible land within 10 km of
+          Lockhart, Seguin and San Marcos ranks among the most suitable in the basin.</p>
+      </div>
+      <figure><a href="figures/final_suitability_map_cities.png"><img src="figures/final_suitability_map_cities.png" alt="Final suitability map with settlement names" loading="lazy"></a></figure>
+    </div>
+  </section>
+
+  <section id="run">
+    <h2>Run it yourself</h2>
+    <p class="section-lead">The input layers are public but not redistributed; the data guide in the
+      repository lists every file, its expected name and where to download it. Processed outputs
+      for every step are on the Harvard Dataverse.</p>
+<pre><code># 1. Create the environment (conda recommended for the GDAL stack)
+conda env create -f environment.yml
+conda activate guadalupe-siting
+
+# 2. Place the input layers in Input_data/ (see Input_data/README.md)
+
+# 3. Run the notebooks in notebooks/ in numerical order
+jupyter lab</code></pre>
+    <div class="actions">
+      <a class="btn" data-repo="blob/main/Input_data/README.md" href="../Input_data/README.md">Data guide</a>
+      <a class="btn" data-repo="tree/main/results" href="../results/">Result tables</a>
+    </div>
+  </section>
+
+  <section id="sources">
+    <h2>Data sources</h2>
+    <div class="table-wrap">
+      <table class="src">
+        <thead><tr><th>Theme</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>Census blocks (2020)</td><td>U.S. Census Bureau TIGER/Line</td></tr>
+          <tr><td>Elevation</td><td>USGS 3D Elevation Program, 10 m</td></tr>
+          <tr><td>Aquifers, wells, rivers, lakes</td><td>Texas Water Development Board</td></tr>
+          <tr><td>Edwards zones, outfalls, water rights</td><td>Texas Commission on Environmental Quality</td></tr>
+          <tr><td>Edwards zones, regulated areas, index springs</td><td>Edwards Aquifer Authority</td></tr>
+          <tr><td>Karst-invertebrate zones</td><td>U.S. Fish and Wildlife Service; Veni, Cooper and Dickerson (2024)</td></tr>
+          <tr><td>Transmission lines</td><td>HIFLD</td></tr>
+          <tr><td>National Highway System</td><td>Texas Department of Transportation</td></tr>
+          <tr><td>Impervious surface</td><td>National Land Cover Database</td></tr>
+          <tr><td>Land surface temperature</td><td>NASA ECOSTRESS</td></tr>
+          <tr><td>Climate</td><td>Daymet, gridMET, NASA NEX-GDDP-CMIP6 (SSP2-4.5)</td></tr>
+          <tr><td>Soils</td><td>SoilGrids</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="cite">
+    <h2>Cite</h2>
+    <div class="cite">
+<pre id="citation"><code>Okeke, O. J., Abakah, S., Olofinsao, O., Sharma, S., Ekubuafor, E., Baidoo, D. and Usman, R.
+A Hybrid GeoAI-MCDA Pipeline with Machine-Learned TOPSIS Weights for Water-Constrained
+Data Center Siting in the Guadalupe River Basin, Texas. Manuscript under review.
+
+Data: Harvard Dataverse, https://doi.org/10.7910/DVN/WA1VMD</code></pre>
+      <button class="btn copy" id="copy">Copy</button>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Onyedikachi Joshua (O.J.) Okeke · Department of Geography and Environmental Studies, Texas State University</span>
+    <span><a href="https://joshuaokeke.github.io/ojokeke/">Personal website</a> · Code under the MIT License</span>
+  </div>
+</footer>
+
+<script>
+// Links resolve to the GitHub repository when served from GitHub Pages
+// (https://<owner>.github.io/<repo>/), and to relative paths otherwise.
+(function () {
+  var host = location.hostname, parts = location.pathname.split('/').filter(Boolean);
+  var repoURL = null;
+  if (/\.github\.io$/.test(host) && parts.length) {
+    repoURL = 'https://github.com/' + host.split('.')[0] + '/' + parts[0];
+  }
+  document.querySelectorAll('[data-repo]').forEach(function (a) {
+    if (repoURL) a.href = repoURL + (a.dataset.repo ? '/' + a.dataset.repo : '');
+  });
+
+  var root = document.documentElement, btn = document.getElementById('theme');
+  try { var saved = localStorage.getItem('theme'); if (saved) root.dataset.theme = saved; } catch (e) {}
+  btn.addEventListener('click', function () {
+    var dark = root.dataset.theme ? root.dataset.theme === 'dark'
+             : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  });
+
+  var copy = document.getElementById('copy');
+  copy.addEventListener('click', function () {
+    var text = document.getElementById('citation').innerText;
+    var done = function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy'; }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done); else done();
+  });
+})();
+</script>
+</body>
+</html>

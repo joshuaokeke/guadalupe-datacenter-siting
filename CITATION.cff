@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Water-constrained data centre siting in the Guadalupe River Basin, Texas: a hybrid GeoAI-MCDA pipeline"
+type: software
+license: MIT
+authors:
+  - family-names: Okeke
+    given-names: Onyedikachi Joshua
+    affiliation: "Department of Geography and Environmental Studies, Texas State University"
+identifiers:
+  - type: doi
+    value: 10.7910/DVN/WA1VMD
+    description: "Processed data and outputs (Harvard Dataverse)"
+keywords:
+  - data centre siting
+  - GeoAI
+  - multi-criteria decision analysis
+  - TOPSIS
+  - spatial econometrics
+  - Edwards Aquifer
+preferred-citation:
+  type: article
+  status: submitted
+  title: "A Hybrid GeoAI-MCDA Pipeline with Machine-Learned TOPSIS Weights for Water-Constrained Data Center Siting in the Guadalupe River Basin, Texas"
+  authors:
+    - family-names: Okeke
+      given-names: Onyedikachi Joshua
+    - family-names: Abakah
+      given-names: Samuel
+    - family-names: Olofinsao
+      given-names: Oluwatosin
+    - family-names: Sharma
+      given-names: Suraj
+    - family-names: Ekubuafor
+      given-names: Emmanuel
+    - family-names: Baidoo
+      given-names: Denis
+    - family-names: Usman
+      given-names: Rehinatu

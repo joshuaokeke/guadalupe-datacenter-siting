@@ -1,0 +1,17 @@
+criterion,direction,dimension,w_dimbal,w_entropy,w_critic,w_perm,no_importance_estimate
+dist_outfall_m,cost,D1 Water availability,0.05556,0.01436,0.08215,0.06644,False
+dist_water_m,cost,D1 Water availability,0.05556,0.02137,0.06921,0.07392,False
+lake_area_m2_tot,benefit,D1 Water availability,0.05556,0.21734,0.02127,0.00752,False
+gsi_score,cost,D2 Sustainable yield,0.16667,0.00596,0.10508,0.20287,False
+cmip6_tas_mean,cost,D3 Cooling demand,0.08333,0.00458,0.09953,0.10947,False
+ecostress_lst_k,cost,D3 Cooling demand,0.08333,0.00358,0.07664,0.06059,False
+eaa_wq_frac,cost,D4 Regulatory,0.04167,0.12935,0.07949,0.03172,False
+edw_cont_frac,cost,D4 Regulatory,0.04167,0.1006,0.11343,0.01178,False
+edw_rech_frac,cost,D4 Regulatory,0.04167,0.24001,0.01669,0.00734,False
+twr_count,cost,D4 Regulatory,0.04167,0.17845,0.02347,0.01018,False
+dist_highway_m,cost,D5 Infrastructure,0.05556,0.0333,0.06085,0.06821,False
+dist_transline_m,cost,D5 Infrastructure,0.05556,0.00125,0.05106,0.07683,False
+nlcd_impervious_pct,benefit,D5 Infrastructure,0.05556,0.00293,0.04312,0.06793,False
+flow_acc_cells,cost,D6 Terrain,0.05556,0.00597,0.05514,0.02396,False
+slope_deg,cost,D6 Terrain,0.05556,0.01465,0.04905,0.04939,False
+spi,cost,D6 Terrain,0.05556,0.02631,0.05384,0.13186,False

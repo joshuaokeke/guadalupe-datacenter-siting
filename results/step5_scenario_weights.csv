@@ -1,0 +1,7 @@
+scenario,D1 Water availability,D2 Sustainable yield,D3 Cooling demand,D4 Regulatory,D5 Infrastructure,D6 Terrain
+Balanced,0.167,0.167,0.167,0.167,0.167,0.167
+Water first,0.2,0.2,0.2,0.2,0.1,0.1
+Sustainable yield first,0.12,0.4,0.12,0.12,0.12,0.12
+Regulatory first,0.12,0.12,0.12,0.4,0.12,0.12
+Infrastructure first,0.12,0.12,0.12,0.12,0.4,0.12
+Terrain first,0.12,0.12,0.12,0.12,0.12,0.4

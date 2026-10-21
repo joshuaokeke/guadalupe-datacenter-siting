@@ -1,0 +1,2 @@
+n_draws,alpha,top_decile_size,spearman_median,spearman_p05,top_decile_retained_median_pct,primary_top_decile_freq_ge_50_pct,primary_top_decile_freq_ge_90_pct,blocks_freq_ge_90,blocks_freq_ge_50
+1000,1.0,1296,0.6562,0.0537,41.9,22.0,0.0,0,302

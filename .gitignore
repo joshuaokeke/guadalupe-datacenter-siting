@@ -1,0 +1,40 @@
+# ── Data are not tracked: see Input_data/README.md ──────────────────────────
+Input_data/**
+!Input_data/**/
+!Input_data/README.md
+!Input_data/**/.gitkeep
+
+Output_data/*
+!Output_data/.gitkeep
+Output_Figures/*
+!Output_Figures/.gitkeep
+Table_data/
+
+# Large geospatial files anywhere else
+*.tif
+*.tiff
+*.geojson
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.sbn
+*.sbx
+*.zip
+
+# ── Python and Jupyter ───────────────────────────────────────────────────────
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# ── Operating system and editors ─────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,7 @@
+scenario,spearman_vs_primary,top_decile_retained_pct,top50_overlap_pct
+Balanced,0.9839,86.5,74.0
+Water first,0.9537,71.3,46.0
+Sustainable yield first,0.9139,49.4,12.0
+Regulatory first,0.8575,83.3,68.0
+Infrastructure first,0.6535,37.7,18.0
+Terrain first,0.7708,60.1,36.0

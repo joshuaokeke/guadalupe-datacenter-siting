@@ -1,0 +1,17 @@
+criterion,direction,weight,A_positive,A_negative
+dist_outfall_m,cost,0.06644,0.0,0.066436
+dist_water_m,cost,0.07392,0.0,0.073922
+lake_area_m2_tot,benefit,0.00752,0.007521,0.0
+gsi_score,cost,0.20287,0.0,0.202871
+cmip6_tas_mean,cost,0.10947,0.0,0.109474
+ecostress_lst_k,cost,0.06059,0.0,0.060589
+eaa_wq_frac,cost,0.03172,0.0,0.031717
+edw_cont_frac,cost,0.01178,0.0,0.011779
+edw_rech_frac,cost,0.00734,0.0,0.007337
+twr_count,cost,0.01018,0.0,0.01018
+dist_highway_m,cost,0.06821,0.0,0.068205
+dist_transline_m,cost,0.07683,0.0,0.076825
+nlcd_impervious_pct,benefit,0.06793,0.067934,0.0
+flow_acc_cells,cost,0.02396,0.0,0.023963
+slope_deg,cost,0.04939,0.0,0.049386
+spi,cost,0.13186,0.0,0.131861
