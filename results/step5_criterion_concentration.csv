@@ -2,7 +2,6 @@ criterion,max_share_of_squared_norm_pct,skewness,log1p_applied
 spi,46.7,44.47,True
 lake_area_m2_tot,34.99,52.29,True
 flow_acc_cells,19.45,27.7,True
-twr_count,5.56,10.41,True
 edw_rech_frac,4.33,18.84,True
 dist_transline_m,0.85,3.9,True
 slope_deg,0.2,2.17,False
@@ -13,5 +12,6 @@ edw_cont_frac,0.08,2.65,False
 dist_outfall_m,0.07,1.69,False
 nlcd_impervious_pct,0.05,0.74,False
 gsi_score,0.02,-0.03,False
-cmip6_tas_mean,0.01,-0.92,False
 ecostress_lst_k,0.01,0.31,False
+wr_mi_auth_cty_log,0.01,-1.47,False
+cmip6_tas_mean,0.01,-0.92,False

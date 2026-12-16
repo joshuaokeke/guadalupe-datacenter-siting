@@ -1,49 +1,49 @@
 normalisation,criterion,dimension,weight,influence_share
-minmax,dist_outfall_m,D1 Water availability,0.06644,0.06644
-minmax,dist_water_m,D1 Water availability,0.07392,0.07392
-minmax,lake_area_m2_tot,D1 Water availability,0.00752,0.00752
-minmax,gsi_score,D2 Sustainable yield,0.20287,0.20287
-minmax,cmip6_tas_mean,D3 Cooling demand,0.10947,0.10947
-minmax,ecostress_lst_k,D3 Cooling demand,0.06059,0.06059
-minmax,eaa_wq_frac,D4 Regulatory,0.03172,0.03172
-minmax,edw_cont_frac,D4 Regulatory,0.01178,0.01178
-minmax,edw_rech_frac,D4 Regulatory,0.00734,0.00734
-minmax,twr_count,D4 Regulatory,0.01018,0.01018
-minmax,dist_highway_m,D5 Infrastructure,0.06821,0.06821
-minmax,dist_transline_m,D5 Infrastructure,0.07683,0.07683
-minmax,nlcd_impervious_pct,D5 Infrastructure,0.06793,0.06793
-minmax,flow_acc_cells,D6 Terrain,0.02396,0.02396
-minmax,slope_deg,D6 Terrain,0.04939,0.04939
-minmax,spi,D6 Terrain,0.13186,0.13186
-vector,dist_outfall_m,D1 Water availability,0.06644,0.06381
-vector,dist_water_m,D1 Water availability,0.07392,0.0975
-vector,lake_area_m2_tot,D1 Water availability,0.00752,0.04454
-vector,gsi_score,D2 Sustainable yield,0.20287,0.10832
-vector,cmip6_tas_mean,D3 Cooling demand,0.10947,0.00029
-vector,ecostress_lst_k,D3 Cooling demand,0.06059,0.0005
-vector,eaa_wq_frac,D4 Regulatory,0.03172,0.04702
-vector,edw_cont_frac,D4 Regulatory,0.01178,0.01223
-vector,edw_rech_frac,D4 Regulatory,0.00734,0.05481
-vector,twr_count,D4 Regulatory,0.01018,0.0544
-vector,dist_highway_m,D5 Infrastructure,0.06821,0.1075
-vector,dist_transline_m,D5 Infrastructure,0.07683,0.03109
-vector,nlcd_impervious_pct,D5 Infrastructure,0.06793,0.05282
-vector,flow_acc_cells,D6 Terrain,0.02396,0.02399
-vector,slope_deg,D6 Terrain,0.04939,0.08167
-vector,spi,D6 Terrain,0.13186,0.2195
-rank,dist_outfall_m,D1 Water availability,0.06644,0.06883
-rank,dist_water_m,D1 Water availability,0.07392,0.07658
-rank,lake_area_m2_tot,D1 Water availability,0.00752,0.00393
-rank,gsi_score,D2 Sustainable yield,0.20287,0.21017
-rank,cmip6_tas_mean,D3 Cooling demand,0.10947,0.11214
-rank,ecostress_lst_k,D3 Cooling demand,0.06059,0.06277
-rank,eaa_wq_frac,D4 Regulatory,0.03172,0.01696
-rank,edw_cont_frac,D4 Regulatory,0.01178,0.00642
-rank,edw_rech_frac,D4 Regulatory,0.00734,0.00382
-rank,twr_count,D4 Regulatory,0.01018,0.00537
-rank,dist_highway_m,D5 Infrastructure,0.06821,0.07051
-rank,dist_transline_m,D5 Infrastructure,0.07683,0.07959
-rank,nlcd_impervious_pct,D5 Infrastructure,0.06793,0.07038
-rank,flow_acc_cells,D6 Terrain,0.02396,0.02482
-rank,slope_deg,D6 Terrain,0.04939,0.05116
-rank,spi,D6 Terrain,0.13186,0.13657
+minmax,dist_outfall_m,D1 Water availability,0.0497,0.0497
+minmax,dist_water_m,D1 Water availability,0.05437,0.05437
+minmax,lake_area_m2_tot,D1 Water availability,0.00427,0.00427
+minmax,wr_mi_auth_cty_log,D1 Water availability,0.04358,0.04358
+minmax,gsi_score,D2 Sustainable yield,0.20165,0.20165
+minmax,cmip6_tas_mean,D3 Cooling demand,0.10244,0.10244
+minmax,ecostress_lst_k,D3 Cooling demand,0.05166,0.05166
+minmax,eaa_wq_frac,D4 Regulatory,0.04007,0.04007
+minmax,edw_cont_frac,D4 Regulatory,0.01347,0.01347
+minmax,edw_rech_frac,D4 Regulatory,0.00986,0.00986
+minmax,dist_highway_m,D5 Infrastructure,0.07318,0.07318
+minmax,dist_transline_m,D5 Infrastructure,0.07748,0.07748
+minmax,nlcd_impervious_pct,D5 Infrastructure,0.07008,0.07008
+minmax,flow_acc_cells,D6 Terrain,0.02107,0.02107
+minmax,slope_deg,D6 Terrain,0.05065,0.05065
+minmax,spi,D6 Terrain,0.13648,0.13648
+vector,dist_outfall_m,D1 Water availability,0.0497,0.05016
+vector,dist_water_m,D1 Water availability,0.05437,0.07533
+vector,lake_area_m2_tot,D1 Water availability,0.00427,0.02656
+vector,wr_mi_auth_cty_log,D1 Water availability,0.04358,0.01948
+vector,gsi_score,D2 Sustainable yield,0.20165,0.11311
+vector,cmip6_tas_mean,D3 Cooling demand,0.10244,0.00028
+vector,ecostress_lst_k,D3 Cooling demand,0.05166,0.00045
+vector,eaa_wq_frac,D4 Regulatory,0.04007,0.0624
+vector,edw_cont_frac,D4 Regulatory,0.01347,0.01469
+vector,edw_rech_frac,D4 Regulatory,0.00986,0.0774
+vector,dist_highway_m,D5 Infrastructure,0.07318,0.12116
+vector,dist_transline_m,D5 Infrastructure,0.07748,0.03294
+vector,nlcd_impervious_pct,D5 Infrastructure,0.07008,0.05725
+vector,flow_acc_cells,D6 Terrain,0.02107,0.02216
+vector,slope_deg,D6 Terrain,0.05065,0.08798
+vector,spi,D6 Terrain,0.13648,0.23865
+rank,dist_outfall_m,D1 Water availability,0.0497,0.05164
+rank,dist_water_m,D1 Water availability,0.05437,0.05649
+rank,lake_area_m2_tot,D1 Water availability,0.00427,0.00224
+rank,wr_mi_auth_cty_log,D1 Water availability,0.04358,0.04182
+rank,gsi_score,D2 Sustainable yield,0.20165,0.20952
+rank,cmip6_tas_mean,D3 Cooling demand,0.10244,0.10524
+rank,ecostress_lst_k,D3 Cooling demand,0.05166,0.05368
+rank,eaa_wq_frac,D4 Regulatory,0.04007,0.02138
+rank,edw_cont_frac,D4 Regulatory,0.01347,0.00736
+rank,edw_rech_frac,D4 Regulatory,0.00986,0.00516
+rank,dist_highway_m,D5 Infrastructure,0.07318,0.07587
+rank,dist_transline_m,D5 Infrastructure,0.07748,0.0805
+rank,nlcd_impervious_pct,D5 Infrastructure,0.07008,0.07282
+rank,flow_acc_cells,D6 Terrain,0.02107,0.02189
+rank,slope_deg,D6 Terrain,0.05065,0.05262
+rank,spi,D6 Terrain,0.13648,0.14177

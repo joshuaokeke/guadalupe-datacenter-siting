@@ -24,10 +24,19 @@ Processed block-level outputs from every step are available from the Harvard Dat
 | `TWDB_Groundwater_well.shp` | Groundwater wells inside the basin | TWDB Groundwater Database | Prep 2 |
 | `TCEQ.shp` | Water district points | TCEQ | Prep 2 |
 | `GVHS_Lakes.shp` | Lakes and reservoirs | TWDB | Prep 2 |
-| `TWRights.shp` | Surface water rights | TCEQ | Prep 2 |
+| `TWRights.shp` | TCEQ water-quality general permit authorisations (stormwater, animal feeding operations, water treatment plants). Not water rights: kept only for the context counts in Prep 2 and excluded from the criteria | TCEQ | Prep 2 |
 | `GBRA_DISTRICT.shp` | Guadalupe-Blanco River Authority county districts | GBRA | Prep 2 |
 | `Cities.shp` | Settlement polygons with `NAME` and `Shape_Area` fields | Any city-boundary layer for Texas | Map labels only (Steps 1, 3, 4, 5) |
-| `TaxasDataCenters.shp` | *Optional.* Texas data-centre locations | Commercial directory, not distributed | Step 2 Block 12 (skipped if absent) |
+| `TaxasDataCenters.shp` | *Optional.* 497 Texas data-centre locations | Data Center Map, <https://www.datacentermap.com/usa/texas/> (not distributed) | Step 2 Block 12 (skipped if absent) |
+
+
+## `Water_Rights/`
+
+| File | Content | Source | Used in |
+|---|---|---|---|
+| `wractive.xlsx` | Active surface water rights and water supply contracts (sheet `WR Active`): water right number, type, owner, authorised diversion (acre-ft/yr), use, priority date, basin and county | TCEQ, Water Rights and Water Use Data | Step 1b |
+| Data dictionary (PDF) | Field definitions for `wractive.xlsx` | TCEQ, same page | Reference |
+| `gsa_run3.*` | *Optional.* Guadalupe-San Antonio water availability model, full authorisation (Run 3) input files; naturalised flows are used for the basin-scale availability figures in Step 6 | TCEQ, Water Availability Models | Step 6 |
 
 ## `Raster_data/`
 
@@ -75,6 +84,8 @@ and the outputs contain block-level summaries only.
 - TCEQ Edwards Aquifer GIS metadata: <https://www.tceq.texas.gov/gis/metadata/edwards_met.html>
 - Edwards Aquifer Authority: <https://www.edwardsaquifer.org>
 - USFWS San Antonio Area Endangered Karst Invertebrates (web map): <https://www.arcgis.com/home/item.html?id=ca2173075295495db0ca4f93bfb140c9>
+- TCEQ Water Rights and Water Use Data: <https://www.tceq.texas.gov/permitting/water_rights/wr-permitting/wrwud>
+- TCEQ Water Availability Models (Guadalupe-San Antonio): <https://www.tceq.texas.gov/downloads/permitting/water-rights/wams/guadalupe-san-antonio>
 - TxDOT Open Data: <https://gis-txdot.opendata.arcgis.com/>
 - NLCD: <https://www.mrlc.gov/>
 - ECOSTRESS: <https://ecostress.jpl.nasa.gov/>

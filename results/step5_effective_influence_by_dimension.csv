@@ -1,7 +1,7 @@
 dimension,weight,minmax,rank,vector
-D1 Water availability,0.1479,0.1479,0.1493,0.2058
-D2 Sustainable yield,0.2029,0.2029,0.2102,0.1083
-D3 Cooling demand,0.1701,0.1701,0.1749,0.0008
-D4 Regulatory,0.061,0.061,0.0326,0.1685
-D5 Infrastructure,0.213,0.213,0.2205,0.1914
-D6 Terrain,0.2052,0.2052,0.2126,0.3252
+D1 Water availability,0.1519,0.1519,0.1522,0.1715
+D2 Sustainable yield,0.2016,0.2016,0.2095,0.1131
+D3 Cooling demand,0.1541,0.1541,0.1589,0.0007
+D4 Regulatory,0.0634,0.0634,0.0339,0.1545
+D5 Infrastructure,0.2207,0.2207,0.2292,0.2114
+D6 Terrain,0.2082,0.2082,0.2163,0.3488

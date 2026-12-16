@@ -32,19 +32,21 @@ analyst makes, and whether good infrastructure and a secure water position actua
 | Prep 2 | `02_prep_zonal_statistics.ipynb` | Aggregates 31 rasters and 8 vector layers to 16,041 census blocks | `guadalupe_blocks_zonal_stats` |
 | Step 0 | `03_step0_hydrogeology.ipynb` | Aquifers, TCEQ and EAA regulated zones, karst-invertebrate zones, EAA regulated areas, well-derived Groundwater Stress Index | `guadalupe_blocks_hydro` |
 | Step 1 | `04_step1_boolean_screening.ipynb` | Area-weighted exclusion (recharge zone, slope, wetness) with a 125-combination threshold sensitivity sweep | `guadalupe_blocks_filtered` |
+| Step 1b | `04b_water_rights_by_county.ipynb` | Attributes the TCEQ active water rights and water supply contracts of the Guadalupe basin to counties and adds the legal-access criterion | `wr_*` columns in `guadalupe_blocks_filtered_eligible_only`, `step1b_water_rights_by_county.csv` |
 | Step 2 | `05_step2_criteria_and_weights.ipynb` | Criterion directions and six suitability dimensions, Isolation Forest screening, directional composite, weights learned by permutation importance | `guadalupe_blocks_step2_scored`, `step2_feature_importance.csv` |
 | Step 3 | `06_step3_physiographic_strata.ipynb` | Spatially constrained Ward clustering with k selected on three indices and validated on withheld variables | `guadalupe_blocks_step3_azp` |
 | Step 4 | `07_step4_spatial_durbin_model.ipynb` | Spatial Durbin Model by maximum likelihood: does infrastructure access covary with water position? | `guadalupe_blocks_step4_sdm`, `step4_sdm_effects.csv` |
 | Step 5 | `08_step5_topsis_ranking.ipynb` | Basin-wide TOPSIS ranking, four weighting schemes, three normalisations, six priority scenarios, 1,000 random weightings, candidate sites | `guadalupe_blocks_step5_topsis`, `step5_top_candidates.csv` |
+| Step 6 | `09_step6_water_rights_consistency.ipynb` | Checks the top decile and candidates against county water rights, groundwater stress and the Edwards zones, and sets authorised diversions against naturalised flow from the TCEQ water availability model | `step6_consistency_table.csv`, `step6_county_shares.csv`, `step6_water_rights_consistency.png` |
 
 ### Six suitability dimensions
 
 | Dimension | Question | Criteria |
 |---|---|---|
-| D1 Water availability | Can water physically be obtained? | Distance to surface water, distance to reclaimed return flow, lake area |
+| D1 Water availability | Can water be obtained physically and legally? | Distance to surface water, distance to reclaimed return flow, lake area, municipal and industrial surface-water diversion authorised in the county (TCEQ water rights) |
 | D2 Sustainable yield | Can it be obtained without depleting the resource? | Groundwater Stress Index (completion depth and use-weighted abstraction) |
 | D3 Cooling demand | How much cooling will the climate require? | Projected air temperature (CMIP6, SSP2-4.5), land surface temperature (ECOSTRESS) |
-| D4 Regulatory constraint | Is abstraction, construction or operation restricted? | TCEQ recharge and contributing zones, EAA regulated area for fuel storage and spills, surface water rights |
+| D4 Regulatory constraint | Is abstraction, construction or operation restricted? | TCEQ recharge and contributing zones, EAA regulated area for fuel storage and spills |
 | D5 Infrastructure | Can power and heavy vehicles reach the site? | Distance to transmission lines and highways, impervious cover |
 | D6 Terrain | Can it be built economically? | Slope, stream power index, flow accumulation |
 
@@ -57,21 +59,26 @@ infrastructure and water position coincide instead of assuming it.
   constraints, covering 13,917 km² of developable land. The wetness threshold drives almost all
   of the 69.8 to 92.6 per cent sensitivity range.
 - **Rarity is not suitability.** Isolation Forest atypicality correlates *negatively* with the
-  directional composite (r = −0.35), and only 20.4 per cent of the most atypical blocks are
+  directional composite (r = −0.361), and only 17.9 per cent of the most atypical blocks are
   favourable. The anomaly score is therefore used for screening only.
 - **Learned weights keep the dimension balance.** The additive, direction-monotone surrogate
-  reproduces the composite on spatially blocked folds (held-out R² = 0.970), and its ranking
-  matches equal-by-dimension weights (Spearman 0.984). Entropy weights give an almost unrelated
-  ranking (0.06).
+  reproduces the composite on spatially blocked folds (held-out R² = 0.946), and its ranking
+  matches equal-by-dimension weights (Spearman 0.972). Entropy weights give an almost unrelated
+  ranking (0.059).
 - **Water and infrastructure only partly coincide.** With strong spatial dependence
-  (ρ = 0.867), infrastructure access rises with surface-water availability but falls where
+  (ρ = 0.866), infrastructure access rises with surface-water availability but falls where
   groundwater stress and cooling demand are lower.
-- **Normalisation matters.** Under vector normalisation cooling demand, weighted 0.170, would
+- **Normalisation matters.** Under vector normalisation cooling demand, weighted 0.154, would
   hold 0.001 of the gap between the ideal solutions. Min-max normalisation is used so that every
   weight operates as stated.
 - **Priorities decide the shortlist.** Across 1,000 random dimension weightings no block stays
   in the top decile in 90 per cent of draws. The leading candidates lie in the upland counties
-  of Kendall, Blanco, Gillespie and Bandera and, in the lowland, chiefly in Caldwell County.
+  of Kendall, Gillespie and Blanco and, in the lowland, chiefly in Caldwell and Guadalupe counties.
+- **Consistent with water rights.** Authorised consumptive diversions equal 79 per cent of the
+  mean naturalised flow of the Guadalupe at Victoria, so a new facility depends on existing rights,
+  reclaimed water or groundwater. Every top-decile block has at least one of these routes: 96.8 per
+  cent lie in a county with an active municipal or industrial right and have below-median
+  groundwater stress, and the rest rely on low-stress groundwater.
 
 More figures are on the [project homepage](docs/index.html) (see *Publishing the homepage*
 below) and in `docs/figures/`. Summary tables from the final run are in `results/`.
@@ -80,11 +87,12 @@ below) and in `docs/figures/`. Summary tables from the final run are in `results
 
 ```
 .
-├── notebooks/            Eight notebooks, run in numerical order
+├── notebooks/            Ten notebooks, run in numerical order (04b after 04)
 ├── Input_data/           Input layers (not tracked; see Input_data/README.md)
 │   ├── Input_Shapefiles/
 │   ├── Raster_data/
-│   └── Hydrogeology/
+│   ├── Hydrogeology/
+│   └── Water_Rights/
 ├── Output_data/          Written by the notebooks (not tracked)
 ├── Output_Figures/       Written by the notebooks (not tracked)
 ├── results/              Summary tables from the published run
@@ -137,8 +145,11 @@ and figures to `Output_data/` and `Output_Figures/`. Random seeds are fixed (`RA
   2 GB on disk and the distance transform needs several gigabytes of memory.
 - Step 4 estimates the spatial model under five weight matrices and runs 1,000 simulation draws,
   and Step 5 runs 1,000 TOPSIS rankings; both take minutes rather than seconds.
-- The data-centre reference layer used in Step 2 Block 12 comes from a commercial directory and
-  is not distributed. Without it that block is skipped and every other result is unchanged.
+- The data-centre reference layer used in Step 2 Block 12 was compiled from the Data Center Map
+  directory (<https://www.datacentermap.com/usa/texas/>) and is not distributed. Without it that
+  block is skipped and every other result is unchanged.
+- Step 1b needs the TCEQ active water rights file (`wractive.xlsx`) in `Input_data/Water_Rights/`;
+  Step 6 also reads the water availability model flow file (`gsa_run3.flo`) if it is there.
 
 ## Data sources
 
@@ -147,7 +158,7 @@ and figures to `Output_data/` and `Output_Figures/`. Random seeds are fixed (`RA
 | Census blocks (2020) | U.S. Census Bureau TIGER/Line |
 | Elevation | USGS 3D Elevation Program, 10 m |
 | Aquifers, wells, rivers, lakes | Texas Water Development Board (Groundwater Database, GIS data) |
-| Edwards Aquifer zones (30 TAC 213), wastewater outfalls, water rights | Texas Commission on Environmental Quality |
+| Edwards Aquifer zones (30 TAC 213), wastewater outfalls, active water rights, water availability model | Texas Commission on Environmental Quality |
 | Edwards Aquifer zones, regulated areas, index springs | Edwards Aquifer Authority |
 | Karst-invertebrate zones | U.S. Fish and Wildlife Service; Veni, Cooper and Dickerson (2024) |
 | Groundwater conservation districts | BSEACD, HTGCD, PCCD |
@@ -170,7 +181,9 @@ Full file lists, expected names and download links are in
   the available well extract carries no numeric water levels, yields or metered pumpage.
 - **Spatial dependence.** Neighbouring blocks are not independent alternatives; candidates are
   spaced at least 2 km apart, but the dependence remains in the ranking itself.
-- The pipeline assesses physical, hydrogeological and regulatory suitability only. Land cost,
+- **Legal access** is measured at county level from authorised volumes, not at the point of
+  diversion or by the volume actually available for contract.
+- The pipeline assesses physical, hydrogeological, legal-access and regulatory suitability only. Land cost,
   ownership, permitting timelines and interconnection queues are not represented.
 
 ## Citation
