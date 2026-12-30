@@ -4,11 +4,9 @@
 census block in a 15,372 km² karst-influenced river basin for data centre development, with
 water treated as four separate questions rather than one.**
 
-[![Data DOI](https://img.shields.io/badge/data-10.7910%2FDVN%2FWA1VMD-blue)](https://doi.org/10.7910/DVN/WA1VMD)
+![Data](https://img.shields.io/badge/data-awaiting%20publication-lightgrey)
 ![Python](https://img.shields.io/badge/python-3.11-blue)
 ![License: MIT](https://img.shields.io/badge/code-MIT-green)
-
-![Final suitability map](docs/figures/final_suitability_map.png)
 
 ## Why this project exists
 
@@ -125,8 +123,8 @@ pip install -r requirements.txt
 
 **2. Add the input data.** Download the layers listed in
 [`Input_data/README.md`](Input_data/README.md) and place them in the matching subfolders. The
-processed block-level outputs of every step are also available from the Harvard Dataverse
-record ([doi:10.7910/DVN/WA1VMD](https://doi.org/10.7910/DVN/WA1VMD)); placing those files in
+processed block-level outputs of every step are awaiting publication on Harvard Dataverse
+(DOI 10.7910/DVN/WA1VMD, not active yet). Once they are public, placing those files in
 `Output_data/` lets you start from any step.
 
 **3. Run the notebooks in order.** Start Jupyter from the repository root, open each notebook in
@@ -194,7 +192,7 @@ If you use this code, please cite the repository (see `CITATION.cff`) and the da
 > A Hybrid GeoAI-MCDA Pipeline with Machine-Learned TOPSIS Weights for Water-Constrained Data
 > Center Siting in the Guadalupe River Basin, Texas. Manuscript under review.
 
-> Processed data and outputs: Harvard Dataverse, <https://doi.org/10.7910/DVN/WA1VMD>.
+> Processed data and outputs: Harvard Dataverse, awaiting publication (DOI 10.7910/DVN/WA1VMD, not active yet).
 
 ## Publishing the homepage
 
