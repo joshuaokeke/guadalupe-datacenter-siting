@@ -17,7 +17,7 @@ overlies the Edwards Aquifer, a karst system regulated by two agencies under two
 statutes, and runs from steep karst uplands to flood-prone coastal lowlands.
 
 This repository holds the complete, reproducible workflow behind the study. It asks where a
-facility could physically and legally be built, how far that answer depends on the choices an
+facility could physically and legally be built in the basin, how far that answer depends on the choices an
 analyst makes, and whether good infrastructure and a secure water position actually coincide.
 
 ## What the pipeline does
